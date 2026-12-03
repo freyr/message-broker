@@ -4,7 +4,7 @@ This package is the HTTP webhook sender of the Freyr Message Broker library,
 namespace `Freyr\MessageBroker\Webhook\Http\`.
 
 > The repository `freyr/message-broker-webhook-http` is a read-only copy of the folder
-> `webhook/http/` of [freyr/message-broker](https://github.com/freyr/message-broker).
+> `packages/webhook-http/` of [freyr/message-broker](https://github.com/freyr/message-broker).
 > Development, issues and pull requests are in freyr/message-broker. A
 > release has the tag `webhook-http-v<version>` in freyr/message-broker
 > and the tag `v<version>` in `freyr/message-broker-webhook-http`.
@@ -46,7 +46,7 @@ $sender = new HttpDeliverySender(new HttpSenderConfig(), logger: $logger);
 - [Signature](docs/SIGNATURE.md): the `webhook-` headers, the secret, the verification by a receiver
 - [Network rules](docs/NETWORK.md): the private network rule, the proxy rule, the `https` rule, no redirects
 - [Webhooks](https://github.com/freyr/message-broker/blob/main/docs/WEBHOOKS.md): the model, the ports and the delivery loop of the core
-- [Webhook delivery storage](https://github.com/freyr/message-broker/blob/main/storage/postgresql/docs/WEBHOOKS.md): the PostgreSQL store of the deliveries
+- [Webhook delivery storage](https://github.com/freyr/message-broker/blob/main/packages/storage-postgresql/docs/WEBHOOKS.md): the PostgreSQL store of the deliveries
 - [Quickstart](https://github.com/freyr/message-broker/blob/main/docs/QUICKSTART.md#send-webhooks): a webhook example with the three packages
 
 ## Tests

@@ -4,7 +4,7 @@ This package is the Redis rate limit store of the Freyr Message Broker library,
 namespace `Freyr\MessageBroker\RateLimit\Redis\`.
 
 > The repository `freyr/message-broker-ratelimit-redis` is a read-only copy of the folder
-> `ratelimit/redis/` of [freyr/message-broker](https://github.com/freyr/message-broker).
+> `packages/ratelimit-redis/` of [freyr/message-broker](https://github.com/freyr/message-broker).
 > Development, issues and pull requests are in freyr/message-broker. A
 > release has the tag `ratelimit-redis-v<version>` in freyr/message-broker
 > and the tag `v<version>` in `freyr/message-broker-ratelimit-redis`.
@@ -52,7 +52,7 @@ With Predis, use `new PredisScriptRunner($client)`.
 
 - [Redis rate limit store](docs/RATE_LIMIT.md): the client bridges, the key prefix and the hash tag, the server versions, `maxmemory-policy`, the script cache, the tests
 - [Webhooks](https://github.com/freyr/message-broker/blob/main/docs/WEBHOOKS.md#rate-limit): the rate limit rules of the core
-- [Webhook delivery storage](https://github.com/freyr/message-broker/blob/main/storage/postgresql/docs/WEBHOOKS.md#flow-control-tables): the PostgreSQL store of the rate limit and the circuit breaker
+- [Webhook delivery storage](https://github.com/freyr/message-broker/blob/main/packages/storage-postgresql/docs/WEBHOOKS.md#flow-control-tables): the PostgreSQL store of the rate limit and the circuit breaker
 
 ## Tests
 

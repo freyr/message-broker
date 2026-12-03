@@ -2,7 +2,7 @@
 
 All notable changes to `freyr/message-broker-webhook-http` are documented in this file. The package is
 developed in [freyr/message-broker](https://github.com/freyr/message-broker),
-folder `webhook/http/`; its tags there are `webhook-http-v<version>`.
+folder `packages/webhook-http/`; its tags there are `webhook-http-v<version>`.
 
 ## [Unreleased]
 

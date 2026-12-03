@@ -2,7 +2,7 @@
 
 All notable changes to `freyr/message-broker-ratelimit-redis` are documented in this file. The package is
 developed in [freyr/message-broker](https://github.com/freyr/message-broker),
-folder `ratelimit/redis/`; its tags there are `ratelimit-redis-v<version>`.
+folder `packages/ratelimit-redis/`; its tags there are `ratelimit-redis-v<version>`.
 
 ## [Unreleased]
 

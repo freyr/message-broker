@@ -4,7 +4,7 @@ This package is the AMQP (RabbitMQ) transport adapter of the Freyr Message Broke
 namespace `Freyr\MessageBroker\Transport\Amqp\`.
 
 > The repository `freyr/message-broker-transport-amqp` is a read-only copy of the folder
-> `transport/amqp/` of [freyr/message-broker](https://github.com/freyr/message-broker).
+> `packages/transport-amqp/` of [freyr/message-broker](https://github.com/freyr/message-broker).
 > Development, issues and pull requests are in freyr/message-broker. A
 > release has the tag `transport-amqp-v<version>` in freyr/message-broker
 > and the tag `v<version>` in `freyr/message-broker-transport-amqp`.

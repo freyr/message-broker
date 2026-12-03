@@ -2,7 +2,7 @@
 
 All notable changes to `freyr/message-broker-transport-amqp` are documented in this file. The package is
 developed in [freyr/message-broker](https://github.com/freyr/message-broker),
-folder `transport/amqp/`; its tags there are `transport-amqp-v<version>`.
+folder `packages/transport-amqp/`; its tags there are `transport-amqp-v<version>`.
 
 ## [Unreleased]
 

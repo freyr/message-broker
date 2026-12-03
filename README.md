@@ -24,10 +24,10 @@ the package from it. Issues and pull requests for all five packages go to
 | Package | Folder in this repo | Namespace | What it holds |
 |---|---|---|---|
 | [`freyr/message-broker`](README.md) (the core) | `/` (`src/`, `tests/`, `docs/`) | `Freyr\MessageBroker\` | The ports, the relay loop, the delivery processor, retry and dead letters, the wire format, the console commands, the webhook delivery queue and the test kit. |
-| [`freyr/message-broker-storage-postgresql`](storage/postgresql/README.md) | `storage/postgresql/` | `Freyr\MessageBroker\Storage\PostgreSql\` | The outbox, deduplication, dead-letter and webhook delivery stores, the transaction, the schema installers, the retention, and the rate limiter and circuit breaker of the webhook lanes. |
-| [`freyr/message-broker-transport-amqp`](transport/amqp/README.md) | `transport/amqp/` | `Freyr\MessageBroker\Transport\Amqp\` | The AMQP publisher and consumer, the wait-queue retry, the dead letter sink and the config classes. |
-| [`freyr/message-broker-webhook-http`](webhook/http/README.md) | `webhook/http/` | `Freyr\MessageBroker\Webhook\Http\` | The webhook sender: signed parallel `POST` requests (Standard Webhooks) with Symfony HttpClient, the response classifier and the private network check. |
-| [`freyr/message-broker-ratelimit-redis`](ratelimit/redis/README.md) | `ratelimit/redis/` | `Freyr\MessageBroker\RateLimit\Redis\` | The rate limit store of the webhook lanes: atomic Lua scripts with a phpredis, Relay or Predis client. |
+| [`freyr/message-broker-storage-postgresql`](packages/storage-postgresql/README.md) | `packages/storage-postgresql/` | `Freyr\MessageBroker\Storage\PostgreSql\` | The outbox, deduplication, dead-letter and webhook delivery stores, the transaction, the schema installers, the retention, and the rate limiter and circuit breaker of the webhook lanes. |
+| [`freyr/message-broker-transport-amqp`](packages/transport-amqp/README.md) | `packages/transport-amqp/` | `Freyr\MessageBroker\Transport\Amqp\` | The AMQP publisher and consumer, the wait-queue retry, the dead letter sink and the config classes. |
+| [`freyr/message-broker-webhook-http`](packages/webhook-http/README.md) | `packages/webhook-http/` | `Freyr\MessageBroker\Webhook\Http\` | The webhook sender: signed parallel `POST` requests (Standard Webhooks) with Symfony HttpClient, the response classifier and the private network check. |
+| [`freyr/message-broker-ratelimit-redis`](packages/ratelimit-redis/README.md) | `packages/ratelimit-redis/` | `Freyr\MessageBroker\RateLimit\Redis\` | The rate limit store of the webhook lanes: atomic Lua scripts with a phpredis, Relay or Predis client. |
 
 Each adapter requires one minor line of the core (`^0.15`). A minor release of
 the core is breaking, so each adapter gets a new constraint and a release
@@ -68,7 +68,7 @@ Any number of identical relay workers drain one lane in parallel; scale by
 adding workers to the lane. By default the relay marks rows published and never deletes
 them. The command `message-broker:outbox:maintain` drops daily partitions
 after the retention period (default 7 days). A partition with unpublished rows is kept, and the command exits non-zero, unless `--drop-unpublished` is set — see [docs/RELAY.md](docs/RELAY.md) and
-[storage/postgresql/docs/RETENTION.md](storage/postgresql/docs/RETENTION.md).
+[packages/storage-postgresql/docs/RETENTION.md](packages/storage-postgresql/docs/RETENTION.md).
 
 ## Published rows: mark or delete
 
@@ -92,7 +92,7 @@ new PostgreSqlOutboxStore($pdo, PublishedRows::from('delete')); // from configur
 
 Set it on the store of the relay; the producer can keep the default. The
 measurements and the choice are in
-[storage/postgresql/docs/STORAGE.md](storage/postgresql/docs/STORAGE.md#published-rows-mark-or-delete).
+[packages/storage-postgresql/docs/STORAGE.md](packages/storage-postgresql/docs/STORAGE.md#published-rows-mark-or-delete).
 
 ## Documentation
 
@@ -108,28 +108,28 @@ Core (`docs/`):
 - [Production](docs/PRODUCTION.md) — deployment, graceful shutdown, observability, scaling
 - [Testing](docs/TESTING.md) — contract test cases for adapter authors, in-memory fakes for applications
 
-`freyr/message-broker-storage-postgresql` (`storage/postgresql/docs/`):
+`freyr/message-broker-storage-postgresql` (`packages/storage-postgresql/docs/`):
 
-- [Storage](storage/postgresql/docs/STORAGE.md) — the tables, the schema setup, the classes and their wiring
-- [Retention](storage/postgresql/docs/RETENTION.md) — outbox partitions, `outbox:maintain`, pg_partman
-- [Connection pooling](storage/postgresql/docs/CONNECTION_POOLING.md) — pgbouncer
-- [Webhook delivery storage](storage/postgresql/docs/WEBHOOKS.md) — `webhook_deliveries`, the delivery store, its retention, pg_partman, the alert query
+- [Storage](packages/storage-postgresql/docs/STORAGE.md) — the tables, the schema setup, the classes and their wiring
+- [Retention](packages/storage-postgresql/docs/RETENTION.md) — outbox partitions, `outbox:maintain`, pg_partman
+- [Connection pooling](packages/storage-postgresql/docs/CONNECTION_POOLING.md) — pgbouncer
+- [Webhook delivery storage](packages/storage-postgresql/docs/WEBHOOKS.md) — `webhook_deliveries`, the delivery store, its retention, pg_partman, the alert query
 
-`freyr/message-broker-transport-amqp` (`transport/amqp/docs/`):
+`freyr/message-broker-transport-amqp` (`packages/transport-amqp/docs/`):
 
-- [Transport](transport/amqp/docs/TRANSPORT.md) — routing, config classes, the dedicated channel, the publisher, the topology
-- [Consumer](transport/amqp/docs/CONSUMER.md) — the consumer, the TTL wait queues, the dead-letter exchange
-- [Dead letters](transport/amqp/docs/DEAD_LETTERS.md) — the import of a dead letter queue, the read of `x-death`, the permissions
+- [Transport](packages/transport-amqp/docs/TRANSPORT.md) — routing, config classes, the dedicated channel, the publisher, the topology
+- [Consumer](packages/transport-amqp/docs/CONSUMER.md) — the consumer, the TTL wait queues, the dead-letter exchange
+- [Dead letters](packages/transport-amqp/docs/DEAD_LETTERS.md) — the import of a dead letter queue, the read of `x-death`, the permissions
 
-`freyr/message-broker-webhook-http` (`webhook/http/docs/`):
+`freyr/message-broker-webhook-http` (`packages/webhook-http/docs/`):
 
-- [HTTP sender](webhook/http/docs/SENDER.md) — the request, the configuration, the results, the timeouts, the DNS allowance and its known limit, the connections
-- [Signature](webhook/http/docs/SIGNATURE.md) — the `webhook-` headers, the secret, the verification by a receiver
-- [Network rules](webhook/http/docs/NETWORK.md) — the private network rule, the proxy rule, the `https` rule, no redirects
+- [HTTP sender](packages/webhook-http/docs/SENDER.md) — the request, the configuration, the results, the timeouts, the DNS allowance and its known limit, the connections
+- [Signature](packages/webhook-http/docs/SIGNATURE.md) — the `webhook-` headers, the secret, the verification by a receiver
+- [Network rules](packages/webhook-http/docs/NETWORK.md) — the private network rule, the proxy rule, the `https` rule, no redirects
 
-`freyr/message-broker-ratelimit-redis` (`ratelimit/redis/docs/`):
+`freyr/message-broker-ratelimit-redis` (`packages/ratelimit-redis/docs/`):
 
-- [Redis rate limit store](ratelimit/redis/docs/RATE_LIMIT.md) — the client bridges, the key prefix and the hash tag, the server versions, `maxmemory-policy`, the script cache
+- [Redis rate limit store](packages/ratelimit-redis/docs/RATE_LIMIT.md) — the client bridges, the key prefix and the hash tag, the server versions, `maxmemory-policy`, the script cache
 
 ## License
 

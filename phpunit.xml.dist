@@ -2,7 +2,7 @@
 <!--
     The development configuration of the whole repo: one suite for each package. Each package
     has its own configuration for its tests alone: tests/phpunit.xml.dist (the core) and
-    <role>/<technology>/phpunit.xml.dist (each adapter).
+    packages/<role>-<technology>/phpunit.xml.dist (each adapter).
 -->
 <phpunit xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
          xsi:noNamespaceSchemaLocation="https://schema.phpunit.de/13.4/phpunit.xsd"
@@ -20,31 +20,31 @@
             <directory>tests</directory>
         </testsuite>
         <testsuite name="storage-postgresql">
-            <directory>storage/postgresql/tests</directory>
+            <directory>packages/storage-postgresql/tests</directory>
         </testsuite>
         <testsuite name="transport-amqp">
-            <directory>transport/amqp/tests</directory>
+            <directory>packages/transport-amqp/tests</directory>
         </testsuite>
         <testsuite name="webhook-http">
-            <directory>webhook/http/tests</directory>
+            <directory>packages/webhook-http/tests</directory>
         </testsuite>
         <testsuite name="ratelimit-redis">
-            <directory>ratelimit/redis/tests</directory>
+            <directory>packages/ratelimit-redis/tests</directory>
         </testsuite>
     </testsuites>
 
     <source>
         <include>
             <directory>src</directory>
-            <directory>storage/postgresql/src</directory>
-            <directory>transport/amqp/src</directory>
-            <directory>webhook/http/src</directory>
-            <directory>ratelimit/redis/src</directory>
+            <directory>packages/storage-postgresql/src</directory>
+            <directory>packages/transport-amqp/src</directory>
+            <directory>packages/webhook-http/src</directory>
+            <directory>packages/ratelimit-redis/src</directory>
         </include>
         <exclude>
             <directory>src/Testing</directory>
-            <directory>storage/postgresql/src/Testing</directory>
-            <directory>ratelimit/redis/src/Testing</directory>
+            <directory>packages/storage-postgresql/src/Testing</directory>
+            <directory>packages/ratelimit-redis/src/Testing</directory>
         </exclude>
     </source>
 

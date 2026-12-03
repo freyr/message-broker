@@ -169,12 +169,12 @@ jobs:
           persist-credentials: false
 
       # The action clones https://<token>@github.com/<repo>; a GitHub App token needs the user name x-access-token.
-      - name: Split storage/postgresql
+      - name: Split storage-postgresql
         uses: danharrin/monorepo-split-github-action@14e42e2437f674b8987c1f50ca3689116aea1893 # v2.4.5
         env:
           GITHUB_TOKEN: x-access-token:${{ steps.token.outputs.token }}
         with:
-          package_directory: storage/postgresql
+          package_directory: packages/storage-postgresql
           repository_organization: freyr
           repository_name: message-broker-storage-postgresql
           branch: main
@@ -182,12 +182,12 @@ jobs:
           user_name: freyr-release
           user_email: release@freyr.invalid
 
-      - name: Split transport/amqp
+      - name: Split transport-amqp
         uses: danharrin/monorepo-split-github-action@14e42e2437f674b8987c1f50ca3689116aea1893 # v2.4.5
         env:
           GITHUB_TOKEN: x-access-token:${{ steps.token.outputs.token }}
         with:
-          package_directory: transport/amqp
+          package_directory: packages/transport-amqp
           repository_organization: freyr
           repository_name: message-broker-transport-amqp
           branch: main
@@ -195,12 +195,12 @@ jobs:
           user_name: freyr-release
           user_email: release@freyr.invalid
 
-      - name: Split webhook/http
+      - name: Split webhook-http
         uses: danharrin/monorepo-split-github-action@14e42e2437f674b8987c1f50ca3689116aea1893 # v2.4.5
         env:
           GITHUB_TOKEN: x-access-token:${{ steps.token.outputs.token }}
         with:
-          package_directory: webhook/http
+          package_directory: packages/webhook-http
           repository_organization: freyr
           repository_name: message-broker-webhook-http
           branch: main
@@ -208,12 +208,12 @@ jobs:
           user_name: freyr-release
           user_email: release@freyr.invalid
 
-      - name: Split ratelimit/redis
+      - name: Split ratelimit-redis
         uses: danharrin/monorepo-split-github-action@14e42e2437f674b8987c1f50ca3689116aea1893 # v2.4.5
         env:
           GITHUB_TOKEN: x-access-token:${{ steps.token.outputs.token }}
         with:
-          package_directory: ratelimit/redis
+          package_directory: packages/ratelimit-redis
           repository_organization: freyr
           repository_name: message-broker-ratelimit-redis
           branch: main

@@ -26,20 +26,20 @@ PGBOUNCER_RUN = docker compose run --rm -e "POSTGRES_DSN=pgsql:host=pgbouncer;po
 
 test-pgbouncer: ## Run the rotation guard, the PostgreSQL contract tests (also the flow control stores) and the consumer and webhook functional tests through pgbouncer (transaction mode)
 	docker compose up -d --wait pgbouncer
-	$(PGBOUNCER_RUN) --fail-on-skipped storage/postgresql/tests/Functional/PoolerRotationGuardTest.php
+	$(PGBOUNCER_RUN) --fail-on-skipped packages/storage-postgresql/tests/Functional/PoolerRotationGuardTest.php
 	$(PGBOUNCER_RUN) \
-		storage/postgresql/tests/Functional/PostgreSqlOutboxStoreContractTest.php \
-		storage/postgresql/tests/Functional/PostgreSqlDeduplicationStoreContractTest.php \
-		storage/postgresql/tests/Functional/PostgreSqlDeadLetterStoreContractTest.php \
-		storage/postgresql/tests/Functional/PostgreSqlDeliveryStoreContractTest.php \
-		storage/postgresql/tests/Functional/PostgreSqlRateLimiterContractTest.php \
-		storage/postgresql/tests/Functional/PostgreSqlCircuitBreakerContractTest.php \
-		storage/postgresql/tests/Functional/PostgreSqlLaneStatesContractTest.php \
-		storage/postgresql/tests/Functional/PdoTransactionContractTest.php \
-		storage/postgresql/tests/Functional/WebhookEndToEndTest.php \
-		transport/amqp/tests/Functional/AmqpConsumerTest.php \
-		transport/amqp/tests/Functional/EndToEndTest.php \
-		transport/amqp/tests/Functional/ParallelConsumptionTest.php
+		packages/storage-postgresql/tests/Functional/PostgreSqlOutboxStoreContractTest.php \
+		packages/storage-postgresql/tests/Functional/PostgreSqlDeduplicationStoreContractTest.php \
+		packages/storage-postgresql/tests/Functional/PostgreSqlDeadLetterStoreContractTest.php \
+		packages/storage-postgresql/tests/Functional/PostgreSqlDeliveryStoreContractTest.php \
+		packages/storage-postgresql/tests/Functional/PostgreSqlRateLimiterContractTest.php \
+		packages/storage-postgresql/tests/Functional/PostgreSqlCircuitBreakerContractTest.php \
+		packages/storage-postgresql/tests/Functional/PostgreSqlLaneStatesContractTest.php \
+		packages/storage-postgresql/tests/Functional/PdoTransactionContractTest.php \
+		packages/storage-postgresql/tests/Functional/WebhookEndToEndTest.php \
+		packages/transport-amqp/tests/Functional/AmqpConsumerTest.php \
+		packages/transport-amqp/tests/Functional/EndToEndTest.php \
+		packages/transport-amqp/tests/Functional/ParallelConsumptionTest.php
 
 phpstan: ## Run PHPStan
 	docker compose run --rm php vendor/bin/phpstan analyse --memory-limit=-1
@@ -60,10 +60,10 @@ split-rehearsal: ## Install one package alone and run its tests; PACKAGE=core|st
 	docker compose run --rm php tools/split-rehearsal.sh $(PACKAGE) $(ARGS)
 
 bench: ## Relay throughput benchmark; ARGS="<rows> <workers> <batch> [full|db-only|amqp-only]"
-	docker compose run --rm php php transport/amqp/tests/Scripts/amqp-relay-bench.php $(ARGS)
+	docker compose run --rm php php packages/transport-amqp/tests/Scripts/amqp-relay-bench.php $(ARGS)
 
 bench-consumer: ## Consumer throughput benchmark; ARGS="<messages> <workers> <prefetch> <handler-sleep-ms>"
-	docker compose run --rm php php transport/amqp/tests/Scripts/amqp-consumer-bench.php $(ARGS)
+	docker compose run --rm php php packages/transport-amqp/tests/Scripts/amqp-consumer-bench.php $(ARGS)
 
 bench-webhook-server: ## Load check of the test HTTP server alone; ARGS="<rps> <delay-ms> <seconds>"
 	docker compose up -d --wait webhook-server

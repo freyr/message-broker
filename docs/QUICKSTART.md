@@ -7,7 +7,7 @@ long-running processes as CLI commands.
 
 It assumes a PostgreSQL database and a RabbitMQ broker reachable
 from your application. See [RELAY.md](RELAY.md) for the relay,
-[../transport/amqp/docs/TRANSPORT.md](../transport/amqp/docs/TRANSPORT.md) for the AMQP publisher, and
+[../packages/transport-amqp/docs/TRANSPORT.md](../packages/transport-amqp/docs/TRANSPORT.md) for the AMQP publisher, and
 [CLI_REFERENCE.md](CLI_REFERENCE.md) for every command's full option list.
 
 The example uses three packages: the core `freyr/message-broker`
@@ -107,7 +107,7 @@ A relay drains one outbox lane to one transport target. Each relay worker
 claims a batch of rows with `FOR UPDATE SKIP LOCKED`, publishes the batch with
 publisher confirms, and marks the rows published. By default it never deletes rows
 (`PublishedRows::Delete` changes that; see
-[../storage/postgresql/docs/STORAGE.md](../storage/postgresql/docs/STORAGE.md#published-rows-mark-or-delete)). It
+[../packages/storage-postgresql/docs/STORAGE.md](../packages/storage-postgresql/docs/STORAGE.md#published-rows-mark-or-delete)). It
 needs a dedicated `AMQPChannel` — publisher confirms are channel-global
 state, so nothing else may publish on the same channel.
 
@@ -130,7 +130,7 @@ $relay->run(); // blocks; SIGTERM/SIGINT to stop
 
 Run more workers on the same lane to scale throughput; each worker has its
 own database connection and its own channel. See
-[RELAY.md](RELAY.md) and [../transport/amqp/docs/TRANSPORT.md](../transport/amqp/docs/TRANSPORT.md) for the details.
+[RELAY.md](RELAY.md) and [../packages/transport-amqp/docs/TRANSPORT.md](../packages/transport-amqp/docs/TRANSPORT.md) for the details.
 
 ## Schedule the outbox maintenance
 
@@ -154,7 +154,7 @@ php bin/console message-broker:outbox:maintain --retention-days=7 --premake-days
 An expired partition that still holds unpublished rows is kept, and the
 command exits with code 1; `--drop-unpublished` drops it with those rows. See
 [CLI_REFERENCE.md](CLI_REFERENCE.md) for the options and the exit codes, and
-[../storage/postgresql/docs/RETENTION.md](../storage/postgresql/docs/RETENTION.md) for the retention rules and pg_partman.
+[../packages/storage-postgresql/docs/RETENTION.md](../packages/storage-postgresql/docs/RETENTION.md) for the retention rules and pg_partman.
 
 ## Run a consumer
 
@@ -204,7 +204,7 @@ error `DeliveryLimitExceeded`, and the handler does not run again. Only a
 quorum queue gives the delivery count. Keep the value not higher than
 `x-delivery-limit` of the queue. See
 [CONSUMER.md](CONSUMER.md#delivery-limit) and
-[../transport/amqp/docs/CONSUMER.md](../transport/amqp/docs/CONSUMER.md#the-return-rule).
+[../packages/transport-amqp/docs/CONSUMER.md](../packages/transport-amqp/docs/CONSUMER.md#the-return-rule).
 
 `name` scopes deduplication — the same message id delivered to two
 differently-named consumers is processed by both; delivered twice to the
@@ -332,23 +332,23 @@ or more. The sender refuses an endpoint in a private network by default.
 
 - [WEBHOOKS.md](WEBHOOKS.md) — the model, the ports, the delivery
   loop, the retry policy, the commands and the events.
-- [../storage/postgresql/docs/WEBHOOKS.md](../storage/postgresql/docs/WEBHOOKS.md) — the table
+- [../packages/storage-postgresql/docs/WEBHOOKS.md](../packages/storage-postgresql/docs/WEBHOOKS.md) — the table
   `webhook_deliveries`, the delivery store and its retention.
-- [../webhook/http/docs/SENDER.md](../webhook/http/docs/SENDER.md), [../webhook/http/docs/SIGNATURE.md](../webhook/http/docs/SIGNATURE.md) and
-  [../webhook/http/docs/NETWORK.md](../webhook/http/docs/NETWORK.md) — the HTTP sender, the signature that a
+- [../packages/webhook-http/docs/SENDER.md](../packages/webhook-http/docs/SENDER.md), [../packages/webhook-http/docs/SIGNATURE.md](../packages/webhook-http/docs/SIGNATURE.md) and
+  [../packages/webhook-http/docs/NETWORK.md](../packages/webhook-http/docs/NETWORK.md) — the HTTP sender, the signature that a
   receiver verifies, and the network rules.
 
 ## Next steps
 
 - [RELAY.md](RELAY.md) — lanes, the relay loop, failure handling and backoff.
 - [CONSUMER.md](CONSUMER.md) — the delivery processor and the retry policy.
-- [../transport/amqp/docs/TRANSPORT.md](../transport/amqp/docs/TRANSPORT.md) and [../transport/amqp/docs/CONSUMER.md](../transport/amqp/docs/CONSUMER.md) —
+- [../packages/transport-amqp/docs/TRANSPORT.md](../packages/transport-amqp/docs/TRANSPORT.md) and [../packages/transport-amqp/docs/CONSUMER.md](../packages/transport-amqp/docs/CONSUMER.md) —
   AMQP configuration in full (publisher, consumer, retry).
-- [../storage/postgresql/docs/STORAGE.md](../storage/postgresql/docs/STORAGE.md) — the tables, the schema setup and the PostgreSQL classes.
+- [../packages/storage-postgresql/docs/STORAGE.md](../packages/storage-postgresql/docs/STORAGE.md) — the tables, the schema setup and the PostgreSQL classes.
 - [CLI_REFERENCE.md](CLI_REFERENCE.md) — every command and option.
 - [DLQ_OPERATIONS.md](DLQ_OPERATIONS.md) — inspecting, replaying, and
   purging dead letters.
 - [PRODUCTION.md](PRODUCTION.md) — deployment, observability, and scaling;
-  [../storage/postgresql/docs/RETENTION.md](../storage/postgresql/docs/RETENTION.md) — outbox retention.
-- [WEBHOOKS.md](WEBHOOKS.md), [../storage/postgresql/docs/WEBHOOKS.md](../storage/postgresql/docs/WEBHOOKS.md)
-  and [../webhook/http/docs/SENDER.md](../webhook/http/docs/SENDER.md) — the webhook queue.
+  [../packages/storage-postgresql/docs/RETENTION.md](../packages/storage-postgresql/docs/RETENTION.md) — outbox retention.
+- [WEBHOOKS.md](WEBHOOKS.md), [../packages/storage-postgresql/docs/WEBHOOKS.md](../packages/storage-postgresql/docs/WEBHOOKS.md)
+  and [../packages/webhook-http/docs/SENDER.md](../packages/webhook-http/docs/SENDER.md) — the webhook queue.
