@@ -496,7 +496,7 @@ jobs:
 
   # The PostgreSQL contract tests and the consumer functional tests through pgbouncer in transaction mode
   # (the same settings as the pgbouncer service of compose.yaml and `make test-pgbouncer`). It keeps the
-  # statement of storage/postgresql/docs/CONNECTION_POOLING.md true. The pooler is a service, so it starts before the steps.
+  # statement of packages/storage-postgresql/docs/CONNECTION_POOLING.md true. The pooler is a service, so it starts before the steps.
   # The guard test runs first: when the pooler does not rotate server connections, the other steps prove nothing.
   # PHP 8.4 only: pooling does not depend on the PHP version. The timeout stops a run that hangs on a wrong
   # pooler setting (with max_prepared_statements = 0 a run hung and a server connection went out of sync).
@@ -582,23 +582,23 @@ jobs:
       - run: composer update --prefer-stable --prefer-dist --no-interaction --no-progress
 
       - name: Guard (the pooler rotates server connections)
-        run: vendor/bin/phpunit --fail-on-skipped storage/postgresql/tests/Functional/PoolerRotationGuardTest.php
+        run: vendor/bin/phpunit --fail-on-skipped packages/storage-postgresql/tests/Functional/PoolerRotationGuardTest.php
 
       - name: Contract tests and consumer functional tests through pgbouncer
         run: >-
           vendor/bin/phpunit
-          storage/postgresql/tests/Functional/PostgreSqlOutboxStoreContractTest.php
-          storage/postgresql/tests/Functional/PostgreSqlDeduplicationStoreContractTest.php
-          storage/postgresql/tests/Functional/PostgreSqlDeadLetterStoreContractTest.php
-          storage/postgresql/tests/Functional/PostgreSqlDeliveryStoreContractTest.php
-          storage/postgresql/tests/Functional/PostgreSqlRateLimiterContractTest.php
-          storage/postgresql/tests/Functional/PostgreSqlCircuitBreakerContractTest.php
-          storage/postgresql/tests/Functional/PostgreSqlLaneStatesContractTest.php
-          storage/postgresql/tests/Functional/PdoTransactionContractTest.php
-          storage/postgresql/tests/Functional/WebhookEndToEndTest.php
-          transport/amqp/tests/Functional/AmqpConsumerTest.php
-          transport/amqp/tests/Functional/EndToEndTest.php
-          transport/amqp/tests/Functional/ParallelConsumptionTest.php
+          packages/storage-postgresql/tests/Functional/PostgreSqlOutboxStoreContractTest.php
+          packages/storage-postgresql/tests/Functional/PostgreSqlDeduplicationStoreContractTest.php
+          packages/storage-postgresql/tests/Functional/PostgreSqlDeadLetterStoreContractTest.php
+          packages/storage-postgresql/tests/Functional/PostgreSqlDeliveryStoreContractTest.php
+          packages/storage-postgresql/tests/Functional/PostgreSqlRateLimiterContractTest.php
+          packages/storage-postgresql/tests/Functional/PostgreSqlCircuitBreakerContractTest.php
+          packages/storage-postgresql/tests/Functional/PostgreSqlLaneStatesContractTest.php
+          packages/storage-postgresql/tests/Functional/PdoTransactionContractTest.php
+          packages/storage-postgresql/tests/Functional/WebhookEndToEndTest.php
+          packages/transport-amqp/tests/Functional/AmqpConsumerTest.php
+          packages/transport-amqp/tests/Functional/EndToEndTest.php
+          packages/transport-amqp/tests/Functional/ParallelConsumptionTest.php
 
   # The suite ratelimit-redis against Valkey 8 (the Redis rate limit store supports Redis 7.0 or later and Valkey 7.2 or later).
   # The suite needs no PostgreSQL and no RabbitMQ. The other jobs run it against Redis 7.

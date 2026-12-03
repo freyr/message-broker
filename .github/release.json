@@ -11,10 +11,7 @@
         ".idea/**",
         "tools/**",
         ".github/**",
-        "storage/**",
-        "transport/**",
-        "webhook/**",
-        "ratelimit/**",
+        "packages/**",
         "Makefile",
         "compose.yaml",
         "Dockerfile",
@@ -30,30 +27,30 @@
     },
     {
       "name": "storage-postgresql",
-      "path": "storage/postgresql",
+      "path": "packages/storage-postgresql",
       "tag": "storage-postgresql-v{version}",
-      "ignore": ["storage/postgresql/tests/**", "storage/postgresql/docs/**", "storage/postgresql/*.md", "storage/postgresql/phpunit.xml.dist", "storage/postgresql/infection.json5"],
+      "ignore": ["packages/storage-postgresql/tests/**", "packages/storage-postgresql/docs/**", "packages/storage-postgresql/*.md", "packages/storage-postgresql/phpunit.xml.dist", "packages/storage-postgresql/infection.json5"],
       "initial": "0.1.0"
     },
     {
       "name": "transport-amqp",
-      "path": "transport/amqp",
+      "path": "packages/transport-amqp",
       "tag": "transport-amqp-v{version}",
-      "ignore": ["transport/amqp/tests/**", "transport/amqp/docs/**", "transport/amqp/*.md", "transport/amqp/phpunit.xml.dist", "transport/amqp/infection.json5"],
+      "ignore": ["packages/transport-amqp/tests/**", "packages/transport-amqp/docs/**", "packages/transport-amqp/*.md", "packages/transport-amqp/phpunit.xml.dist", "packages/transport-amqp/infection.json5"],
       "initial": "0.1.0"
     },
     {
       "name": "webhook-http",
-      "path": "webhook/http",
+      "path": "packages/webhook-http",
       "tag": "webhook-http-v{version}",
-      "ignore": ["webhook/http/tests/**", "webhook/http/docs/**", "webhook/http/*.md", "webhook/http/phpunit.xml.dist", "webhook/http/infection.json5"],
+      "ignore": ["packages/webhook-http/tests/**", "packages/webhook-http/docs/**", "packages/webhook-http/*.md", "packages/webhook-http/phpunit.xml.dist", "packages/webhook-http/infection.json5"],
       "initial": "0.1.0"
     },
     {
       "name": "ratelimit-redis",
-      "path": "ratelimit/redis",
+      "path": "packages/ratelimit-redis",
       "tag": "ratelimit-redis-v{version}",
-      "ignore": ["ratelimit/redis/tests/**", "ratelimit/redis/docs/**", "ratelimit/redis/*.md", "ratelimit/redis/phpunit.xml.dist", "ratelimit/redis/infection.json5"],
+      "ignore": ["packages/ratelimit-redis/tests/**", "packages/ratelimit-redis/docs/**", "packages/ratelimit-redis/*.md", "packages/ratelimit-redis/phpunit.xml.dist", "packages/ratelimit-redis/infection.json5"],
       "initial": "0.1.0"
     }
   ]

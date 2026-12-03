@@ -4,7 +4,7 @@ This package is the PostgreSQL storage adapter of the Freyr Message Broker libra
 namespace `Freyr\MessageBroker\Storage\PostgreSql\`.
 
 > The repository `freyr/message-broker-storage-postgresql` is a read-only copy of the folder
-> `storage/postgresql/` of [freyr/message-broker](https://github.com/freyr/message-broker).
+> `packages/storage-postgresql/` of [freyr/message-broker](https://github.com/freyr/message-broker).
 > Development, issues and pull requests are in freyr/message-broker. A
 > release has the tag `storage-postgresql-v<version>` in freyr/message-broker
 > and the tag `v<version>` in `freyr/message-broker-storage-postgresql`.

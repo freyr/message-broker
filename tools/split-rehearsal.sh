@@ -15,7 +15,7 @@
 #
 # Steps:
 #   1. Copy the package under test and the packages that it needs into a temporary folder. An adapter
-#      is its folder <role>/<technology>/ as it is. The core is the root files of its package (composer.json,
+#      is its folder packages/<role>-<technology>/ as it is. The core is the root files of its package (composer.json,
 #      src/, tests/, infection.json5, README.md, LICENSE), and the development part of the root composer.json
 #      (the path repositories, the four adapters and their test namespaces) is removed. Files are copied, never linked.
 #   2. In the package under test, add Composer path repositories for the packages that it needs. Each path
@@ -55,11 +55,11 @@ if [ "${MODE}" = "lowest" ] && [ "${PACKAGE}" = "core" ]; then
     exit 2
 fi
 
-# The folder of a package: the repo root for the core, <role>/<technology> for an adapter.
+# The folder of a package: the repo root for the core, packages/<role>-<technology> for an adapter.
 package_dir() {
     case "$1" in
         core) echo "." ;;
-        *) echo "$1" | sed 's#-#/#' ;;
+        *) echo "packages/$1" ;;
     esac
 }
 

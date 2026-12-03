@@ -111,9 +111,9 @@ for each lane. The delivery loop calls both in each pass (see
 an in-memory implementation of each. The PostgreSQL adapter implements the
 three ports: `PostgreSqlRateLimiter`, and `PostgreSqlCircuitBreaker` (also
 `LaneStates`); see
-[../storage/postgresql/docs/WEBHOOKS.md](../storage/postgresql/docs/WEBHOOKS.md#flow-control-tables).
+[../packages/storage-postgresql/docs/WEBHOOKS.md](../packages/storage-postgresql/docs/WEBHOOKS.md#flow-control-tables).
 The Redis adapter implements the rate limiter in Redis: `RedisRateLimiter`;
-see [../ratelimit/redis/docs/RATE_LIMIT.md](../ratelimit/redis/docs/RATE_LIMIT.md). A deployment uses one
+see [../packages/ratelimit-redis/docs/RATE_LIMIT.md](../packages/ratelimit-redis/docs/RATE_LIMIT.md). A deployment uses one
 rate limit store for all its workers.
 
 A store error of either port propagates: the flow control never fails open.
@@ -470,7 +470,7 @@ Alerts: a `webhook.lane_blocked` (only `LaneStates::close()` ends a block); a la
 `message-broker:webhook:lanes` shows its state; when the endpoint works again,
 `message-broker:webhook:lanes --close=<lane>` puts the lane back into
 circulation. With the PostgreSQL adapter, a SQL alert on a blocked lane is in
-[../storage/postgresql/docs/WEBHOOKS.md](../storage/postgresql/docs/WEBHOOKS.md#flow-control-tables).
+[../packages/storage-postgresql/docs/WEBHOOKS.md](../packages/storage-postgresql/docs/WEBHOOKS.md#flow-control-tables).
 
 ## Security
 

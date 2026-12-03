@@ -4,8 +4,8 @@
     // tests of all suites (the root phpunit.xml.dist). Run: make infection. Each package has its own
     // configuration with its own threshold (infection.json5 of the core and of each adapter folder).
     "source": {
-        "directories": ["src", "storage/postgresql/src", "transport/amqp/src", "webhook/http/src", "ratelimit/redis/src"],
-        // The test kit (src/Testing, storage/postgresql/src/Testing, ratelimit/redis/src/Testing) is test code: it is not mutated.
+        "directories": ["src", "packages/storage-postgresql/src", "packages/transport-amqp/src", "packages/webhook-http/src", "packages/ratelimit-redis/src"],
+        // The test kit (src/Testing, packages/storage-postgresql/src/Testing, packages/ratelimit-redis/src/Testing) is test code: it is not mutated.
         // The names are relative to each source directory.
         "excludes": ["Testing"]
     },

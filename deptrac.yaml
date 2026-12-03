@@ -3,32 +3,32 @@
 deptrac:
   paths:
     - ./src
-    - ./storage/postgresql/src
-    - ./transport/amqp/src
-    - ./webhook/http/src
-    - ./ratelimit/redis/src
+    - ./packages/storage-postgresql/src
+    - ./packages/transport-amqp/src
+    - ./packages/webhook-http/src
+    - ./packages/ratelimit-redis/src
   layers:
-    # The core is src/ at the repo root: each src/ that is not the src/ of an adapter folder.
+    # The core is src/ at the repo root: each src/ that is not the src/ of an adapter folder in packages/.
     - name: Core
       collectors:
         - type: directory
-          value: ^(?!.*/(storage|transport|webhook|ratelimit)/[^/]+/src/).*/src/.*
+          value: ^(?!.*/packages/[^/]+/src/).*/src/.*
     - name: StoragePostgreSql
       collectors:
         - type: directory
-          value: /storage/postgresql/src/.*
+          value: /packages/storage-postgresql/src/.*
     - name: TransportAmqp
       collectors:
         - type: directory
-          value: /transport/amqp/src/.*
+          value: /packages/transport-amqp/src/.*
     - name: WebhookHttp
       collectors:
         - type: directory
-          value: /webhook/http/src/.*
+          value: /packages/webhook-http/src/.*
     - name: RateLimitRedis
       collectors:
         - type: directory
-          value: /ratelimit/redis/src/.*
+          value: /packages/ratelimit-redis/src/.*
     - name: Pdo
       collectors:
         - type: classNameRegex

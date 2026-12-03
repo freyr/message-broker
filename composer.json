@@ -46,28 +46,28 @@
     "repositories": {
         "storage-postgresql": {
             "type": "path",
-            "url": "storage/postgresql",
+            "url": "packages/storage-postgresql",
             "options": {
                 "symlink": true
             }
         },
         "transport-amqp": {
             "type": "path",
-            "url": "transport/amqp",
+            "url": "packages/transport-amqp",
             "options": {
                 "symlink": true
             }
         },
         "webhook-http": {
             "type": "path",
-            "url": "webhook/http",
+            "url": "packages/webhook-http",
             "options": {
                 "symlink": true
             }
         },
         "ratelimit-redis": {
             "type": "path",
-            "url": "ratelimit/redis",
+            "url": "packages/ratelimit-redis",
             "options": {
                 "symlink": true
             }
@@ -81,10 +81,10 @@
     "autoload-dev": {
         "psr-4": {
             "Freyr\\MessageBroker\\Tests\\": "tests/",
-            "Freyr\\MessageBroker\\Storage\\PostgreSql\\Tests\\": "storage/postgresql/tests/",
-            "Freyr\\MessageBroker\\Transport\\Amqp\\Tests\\": "transport/amqp/tests/",
-            "Freyr\\MessageBroker\\Webhook\\Http\\Tests\\": "webhook/http/tests/",
-            "Freyr\\MessageBroker\\RateLimit\\Redis\\Tests\\": "ratelimit/redis/tests/"
+            "Freyr\\MessageBroker\\Storage\\PostgreSql\\Tests\\": "packages/storage-postgresql/tests/",
+            "Freyr\\MessageBroker\\Transport\\Amqp\\Tests\\": "packages/transport-amqp/tests/",
+            "Freyr\\MessageBroker\\Webhook\\Http\\Tests\\": "packages/webhook-http/tests/",
+            "Freyr\\MessageBroker\\RateLimit\\Redis\\Tests\\": "packages/ratelimit-redis/tests/"
         }
     },
     "config": {

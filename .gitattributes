@@ -1,14 +1,11 @@
 # Files that are not part of the installed core package (composer archive / GitHub zip).
-# The test kit in src/ stays shipped. Each adapter folder is its own package (its split repo),
+# The test kit in src/ stays shipped. Each folder in packages/ is its own package (its split repo),
 # so the core download leaves it out.
 /.github/ export-ignore
 /docs/ export-ignore
 /tests/ export-ignore
 /tools/ export-ignore
-/storage/ export-ignore
-/transport/ export-ignore
-/webhook/ export-ignore
-/ratelimit/ export-ignore
+/packages/ export-ignore
 /.dockerignore export-ignore
 /.gitattributes export-ignore
 /CLAUDE.md export-ignore

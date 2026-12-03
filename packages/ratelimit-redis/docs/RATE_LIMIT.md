@@ -1,6 +1,6 @@
 # Redis rate limit store
 
-The Redis adapter (package folder `ratelimit/redis/`, namespace
+The Redis adapter (package folder `packages/ratelimit-redis/`, namespace
 `Freyr\MessageBroker\RateLimit\Redis\`,
 package `freyr/message-broker-ratelimit-redis`) implements the `Webhook\RateLimiter` port of the
 core in Redis: `RedisRateLimiter`. The rules of the port (the two levels of

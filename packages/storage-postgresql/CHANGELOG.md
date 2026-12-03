@@ -2,7 +2,7 @@
 
 All notable changes to `freyr/message-broker-storage-postgresql` are documented in this file. The package is
 developed in [freyr/message-broker](https://github.com/freyr/message-broker),
-folder `storage/postgresql/`; its tags there are `storage-postgresql-v<version>`.
+folder `packages/storage-postgresql/`; its tags there are `storage-postgresql-v<version>`.
 
 ## [Unreleased]
 
