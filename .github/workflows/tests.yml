@@ -640,6 +640,6 @@ jobs:
     needs: [ecs, phpstan, deptrac, functional-tests, mutation, split-rehearsal, pgbouncer, valkey]
     runs-on: ubuntu-latest
     steps:
-      - uses: freyr/.github/actions/ci-gate@b0c5431e29887b95f0031751c6d92506a2b2fc81 # v2.0.0
+      - uses: freyr/.github/actions/ci-gate@15c9dd46cb67814014bf54e4b55bbd663a2430a1 # v2.2.0
         with:
           results: ${{ join(needs.*.result, ' ') }}
